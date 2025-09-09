@@ -3,6 +3,7 @@ from discord import app_commands
 from discord.ext import commands
 import youtube_dl
 import asyncio
+import os  # 👈 Importar os para leer variables de entorno
 
 # Configuración de intents
 intents = discord.Intents.default()
@@ -133,5 +134,5 @@ async def stop(interaction: discord.Interaction):
     else:
         await interaction.response.send_message("❌ No hay música reproduciéndose.")
 
-# Ejecutar el bot (mete tu token aquí entre comillas)
-bot.run("DISCORD_TOKEN_REMOVED")
+# Ejecutar el bot con variable de entorno
+bot.run(os.getenv("DISCORD_TOKEN"))  # 👈 AQUÍ ya no va el token directo
